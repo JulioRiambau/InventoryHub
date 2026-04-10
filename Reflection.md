@@ -53,3 +53,44 @@ dotnet run --project Server/FullStackAppCombined.Server.csproj
 
 7. Clean Up
 - Once everything works, you can remove the old ClientApp and ServerApp folders and update your solution file to only include the new projects.
+
+## requested additional information to better understand
+
+How it works:
+
+- dotnet new blazorwasm: Creates a new Blazor WebAssembly project (client-side web app using C# and .NET).
+- -o FullStackAppCombined: Puts the new project in a folder named FullStackAppCombined.
+- --hosted: Adds an ASP.NET Core server project to host the Blazor WebAssembly app and a shared project for common code/models.
+Result:
+You get a solution with three projects:
+
+- Client: The Blazor WebAssembly app (runs in the browser).
+- Server: The ASP.NET Core backend (serves the client app and provides APIs).
+- Shared: A class library for code/models shared between client and server.
+Official documentation:
+
+- [Blazor WebAssembly Hosted Template](https://learn.microsoft.com/aspnet/core/blazor/host-and-deploy/webassembly?view=aspnetcore-7.0#hosted-deployment-with-aspnet-core)
+- [dotnet new blazorwasm docs](https://learn.microsoft.com/dotnet/core/tools/dotnet-new-sdk-templates#blazorwasm)
+
+
+1. Project Reference:
+The Server project references the Client project. This means the server has access to the client’s build output.
+
+2. Static Files Middleware:
+In the Server project’s Program.cs, you’ll find code like:
+```csharp
+app.UseBlazorFrameworkFiles();
+app.UseStaticFiles();
+```
+
+3. UseBlazorFrameworkFiles() tells ASP.NET Core to serve the Blazor WebAssembly client files from the wwwroot directory of the Client project.
+UseStaticFiles() enables serving static files (like JS, CSS, images).
+Fallback Routing:
+Also in Program.cs:
+```csharp
+app.MapFallbackToFile("index.html");
+```
+This ensures that any route not handled by the server API will serve the client’s index.html, enabling client-side routing.
+
+Build Output:
+When you build the solution, the client’s published files are copied into the server’s wwwroot folder, so the server can serve them.
