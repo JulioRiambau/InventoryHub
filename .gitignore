@@ -1,41 +1,55 @@
-# .gitignore for ASP.NET Core, Blazor, and Visual Studio
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
 
-# Build results
-bin/
-obj/
-
-# User-specific files
+# Visual Studio
+.vs/
 *.user
 *.suo
 *.userosscache
 *.sln.docstates
+*.VC.db
+*.VC.VC.opendb
 
-# Visual Studio Code
+# Rider / VS Code
+.idea/
 .vscode/
 
-# OS generated files
+# Test / coverage
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+.coverlet/
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# ASP.NET / .NET
+appsettings.*.local.json
+appsettings.Development.json
+secrets.json
+Properties/launchSettings.json
+
+# Blazor/WebAssembly generated artifacts
+wwwroot/_framework/
+wwwroot/service-worker-assets.js
+
+# Node (if frontend tooling is used)
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
 .DS_Store
 Thumbs.db
-
-# ASP.NET Scaffolding
-ScaffoldingReadMe.txt
-
-# Logs
-*.log
-
-# WebAssembly artifacts
-wwwroot/dist/
-wwwroot/node_modules/
-
-# Publish output
-publish/
-
-# Rider
-.idea/
-
-# Others
-*.swp
-*.tmp
-
-# Ignore local secrets
-appsettings.Development.json
