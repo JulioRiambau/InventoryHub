@@ -94,3 +94,9 @@ This ensures that any route not handled by the server API will serve the client�
 
 Build Output:
 When you build the solution, the client’s published files are copied into the server’s wwwroot folder, so the server can serve them.
+
+## Copilot usage
+
+my approach is to go by small iterations asking for step by step guides so i can understand the procedure.
+
+copilot helped with the entire process is also good to ask for references to be able to read the docs.
